@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-slate-50 font-sans text-slate-800 antialiased dark:bg-slate-950 dark:text-slate-200;
+  }
+  :focus-visible {
+    @apply outline outline-2 outline-offset-2 outline-teal-500;
+  }
+  .dark {
+    color-scheme: dark;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-1 rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-900 dark:hover:bg-slate-800;
+  }
+  .btn-primary {
+    @apply border-teal-700 bg-teal-700 text-white hover:bg-teal-800 dark:border-teal-600 dark:bg-teal-700 dark:hover:bg-teal-600;
+  }
+  .btn-danger {
+    @apply border-red-300 text-red-700 hover:bg-red-50 dark:border-red-900 dark:text-red-400 dark:hover:bg-red-950;
+  }
+  .input {
+    @apply w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm dark:border-slate-700 dark:bg-slate-900;
+  }
+  .label {
+    @apply mb-1 block text-sm text-slate-600 dark:text-slate-400;
+  }
+  .card {
+    @apply rounded-xl border border-slate-200 bg-white p-4 dark:border-slate-800 dark:bg-slate-900;
+  }
+}
+
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #000 !important;
+  }
+  .card {
+    border: 0 !important;
+    background: #fff !important;
+    padding: 0 !important;
+  }
+  .card * {
+    color: #000 !important;
+  }
+  .page-sheet {
+    break-after: page;
+    max-height: 270mm;
+    object-fit: contain;
+    border: 0 !important;
+  }
+  .page-sheet:last-child {
+    break-after: auto;
+  }
+}
